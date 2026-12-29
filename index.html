@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age, Loan/EMI, FDR/DPS & BMI Calculator | Royal Technologies</title>
+    <meta name="description" content="All-in-one bilingual (English & Bangla) utility: exact Age calculator for job applications, Loan/EMI calculator with SVG chart & CSV amortization schedule, FDR/DPS calculator with BD tax options, and BMI calculator.">
+    <link rel="icon" href="https://www.royaltechbd.com/wp-content/uploads/2023/08/cropped-Logo-512-32x32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="https://www.royaltechbd.com/wp-content/uploads/2023/08/cropped-Logo-512-180x180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer" aria-label="Royal Technologies Home">
+                <img class="brand-logo" src="https://www.royaltechbd.com/wp-content/uploads/2026/09/Royal-Technologies-Logo.png" alt="Royal Technologies">
+            </a>
+            <nav class="top-actions" aria-label="Primary">
+                <a class="btn" href="https://www.royaltechbd.com/free-tools/" target="_blank" rel="noopener noreferrer">Free Tools</a>
+                <a class="btn" href="https://github.com/Royal-Technologies/finance-age-calculator" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <button class="btn btn-icon" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <span id="themeIcon" aria-hidden="true">🌙</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <section class="hero">
+            <div class="hero-badge">4-in-1 Utility • English + বাংলা</div>
+            <h1>Age, Loan/EMI, FDR/DPS &amp; BMI Calculator</h1>
+            <p class="hero-sub">চাকরির আবেদনের সঠিক বয়স, ব্যাংক লোনের EMI ও অ্যামর্টাইজেশন শিডিউল, FDR/DPS মুনাফা (ট্যাক্সসহ) এবং BMI ও আদর্শ ওজন হিসাব করুন মুহূর্তেই।</p>
+        </section>
+
+        <div class="tabs" role="tablist" aria-label="Calculators">
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="age">🎂 Age (বয়স)</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="emi">🏦 Loan / EMI</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="fdr">💰 FDR / DPS</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="bmi">⚖️ BMI &amp; Weight</button>
+        </div>
+
+        <!-- TAB 1: AGE CALCULATOR -->
+        <section id="tab-age" class="tab-panel active" role="tabpanel">
+            <div class="split-grid">
+                <div class="card">
+                    <h2>Age Calculator (বয়স ক্যালকুলেটর)</h2>
+                    <div class="field">
+                        <label for="ageDob">Date of Birth (জন্ম তারিখ)</label>
+                        <input type="date" id="ageDob" value="1998-05-15">
+                    </div>
+                    <div class="field">
+                        <label for="ageCutoff">Calculate Age As Of / Cutoff Date (হিসাবের তারিখ)</label>
+                        <input type="date" id="ageCutoff">
+                        <span class="field-hint">Useful for Bangladesh govt. job application cutoff dates.</span>
+                    </div>
+                    <div class="presets">
+                        <button type="button" class="chip" id="ageSetToday">Today</button>
+                        <button type="button" class="chip" id="ageSetMonthStart">1st of This Month</button>
+                        <button type="button" class="chip" id="ageSetMonthEnd">End of This Month</button>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-primary" id="ageCopyBtn">Copy Summary</button>
+                        <button type="button" class="btn" id="ageResetBtn">↺ Reset</button>
+                    </div>
+                </div>
+
+                <div class="card result-card">
+                    <div id="ageError" class="alert-msg hidden" role="alert">Cutoff date must be on or after Date of Birth.</div>
+                    <div id="ageOutput">
+                        <div class="big-result">
+                            <span class="result-label">Exact Age (সঠিক বয়স)</span>
+                            <div class="result-main" id="ageExact">—</div>
+                            <div class="result-sub bn" id="ageExactBn">—</div>
+                        </div>
+                        <div class="mini-stats">
+                            <div class="mini-stat"><span>Total Months</span><strong id="ageMonths">—</strong></div>
+                            <div class="mini-stat"><span>Weeks &amp; Days</span><strong id="ageWeeks">—</strong></div>
+                            <div class="mini-stat"><span>Total Days</span><strong id="ageDays">—</strong></div>
+                            <div class="mini-stat"><span>Total Hours</span><strong id="ageHours">—</strong></div>
+                            <div class="mini-stat"><span>Born On (বার)</span><strong id="ageBornDay">—</strong></div>
+                            <div class="mini-stat"><span>Next Birthday</span><strong id="ageNextBday">—</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: LOAN / EMI -->
+        <section id="tab-emi" class="tab-panel" role="tabpanel">
+            <div class="split-grid">
+                <div class="card">
+                    <h2>Loan / EMI Calculator (লোন ক্যালকুলেটর)</h2>
+                    <div class="field">
+                        <label for="emiAmount">Loan Amount (৳ লোনের পরিমাণ)</label>
+                        <input type="number" id="emiAmount" min="0" step="1000" value="1000000">
+                    </div>
+                    <div class="two-col">
+                        <div class="field">
+                            <label for="emiRate">Annual Interest Rate (%)</label>
+                            <input type="number" id="emiRate" min="0" max="100" step="0.1" value="11.5">
+                        </div>
+                        <div class="field">
+                            <label for="emiTenure">Tenure (মেয়াদ)</label>
+                            <div class="inline-unit">
+                                <input type="number" id="emiTenure" min="1" max="600" step="1" value="5">
+                                <select id="emiTenureUnit" aria-label="Tenure unit">
+                                    <option value="years" selected>Years</option>
+                                    <option value="months">Months</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-primary" id="emiCopyBtn">Copy Summary</button>
+                        <button type="button" class="btn" id="emiResetBtn">↺ Reset</button>
+                    </div>
+                </div>
+
+                <div class="card result-card">
+                    <div class="chart-summary">
+                        <div class="donut-wrap">
+                            <svg id="emiDonut" viewBox="0 0 180 180" width="170" height="170" aria-label="Principal vs Interest chart">
+                                <circle cx="90" cy="90" r="68" fill="none" stroke="var(--surface-soft)" stroke-width="22"></circle>
+                                <circle id="emiArcPrincipal" cx="90" cy="90" r="68" fill="none" stroke="var(--brand)" stroke-width="22" stroke-dasharray="0 427.26" transform="rotate(-90 90 90)"></circle>
+                                <circle id="emiArcInterest" cx="90" cy="90" r="68" fill="none" stroke="var(--warn)" stroke-width="22" stroke-dasharray="0 427.26" transform="rotate(-90 90 90)"></circle>
+                                <text x="90" y="84" text-anchor="middle" class="donut-small">Monthly EMI</text>
+                                <text x="90" y="106" text-anchor="middle" class="donut-big" id="emiDonutCenter">৳ 0</text>
+                            </svg>
+                            <div class="legend">
+                                <span><i style="background:var(--brand)"></i> Principal <strong id="emiPrincipalPct">0%</strong></span>
+                                <span><i style="background:var(--warn)"></i> Interest <strong id="emiInterestPct">0%</strong></span>
+                            </div>
+                        </div>
+                        <div class="mini-stats single-col">
+                            <div class="mini-stat"><span>Monthly EMI (মাসিক কিস্তি)</span><strong class="accent" id="emiMonthly">—</strong></div>
+                            <div class="mini-stat"><span>Principal Amount</span><strong id="emiPrincipal">—</strong></div>
+                            <div class="mini-stat"><span>Total Interest Payable</span><strong class="warn" id="emiTotalInterest">—</strong></div>
+                            <div class="mini-stat"><span>Total Payment (মোট পরিশোধ)</span><strong id="emiTotalPayment">—</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card amort-card">
+                <details id="amortDetails">
+                    <summary>📊 Amortization Schedule (পরিশোধের সময়সূচি)</summary>
+                    <div class="amort-toolbar">
+                        <div class="segmented small">
+                            <button type="button" class="seg-btn active" data-amort="yearly">Yearly Summary</button>
+                            <button type="button" class="seg-btn" data-amort="monthly">Monthly Breakdown</button>
+                        </div>
+                        <button type="button" class="btn btn-sm" id="exportCsvBtn">⬇ Export CSV</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table id="amortTable">
+                            <thead>
+                                <tr>
+                                    <th id="amortCol1">Year</th>
+                                    <th>Opening Balance</th>
+                                    <th>Principal Paid</th>
+                                    <th>Interest Paid</th>
+                                    <th>Ending Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="amortBody"></tbody>
+                        </table>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- TAB 3: FDR / DPS -->
+        <section id="tab-fdr" class="tab-panel" role="tabpanel">
+            <div class="split-grid">
+                <div class="card">
+                    <h2>FDR / DPS Calculator</h2>
+                    <div class="segmented" role="group" aria-label="Deposit mode">
+                        <button type="button" class="seg-btn active" data-fdr-mode="fdr">FDR (এককালীন আমানত)</button>
+                        <button type="button" class="seg-btn" data-fdr-mode="dps">DPS (মাসিক সঞ্চয়)</button>
+                    </div>
+                    <div class="field mt-12">
+                        <label for="fdrAmount" id="fdrAmountLabel">Fixed Deposit Amount (৳)</label>
+                        <input type="number" id="fdrAmount" min="0" step="500" value="500000">
+                    </div>
+                    <div class="two-col">
+                        <div class="field">
+                            <label for="fdrRate">Annual Interest Rate (%)</label>
+                            <input type="number" id="fdrRate" min="0" max="50" step="0.1" value="9.5">
+                        </div>
+                        <div class="field">
+                            <label for="fdrTenure">Tenure (মেয়াদ)</label>
+                            <div class="inline-unit">
+                                <input type="number" id="fdrTenure" min="1" max="600" step="1" value="3">
+                                <select id="fdrTenureUnit" aria-label="FDR tenure unit">
+                                    <option value="years" selected>Years</option>
+                                    <option value="months">Months</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="two-col">
+                        <div class="field">
+                            <label for="fdrComp">Compounding Frequency</label>
+                            <select id="fdrComp">
+                                <option value="12">Monthly (12/yr)</option>
+                                <option value="4" selected>Quarterly (4/yr)</option>
+                                <option value="2">Half-Yearly (2/yr)</option>
+                                <option value="1">Yearly (1/yr)</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="fdrTaxPreset">BD Tax on Interest (উৎস কর)</label>
+                            <select id="fdrTaxPreset">
+                                <option value="0">0% (No Tax)</option>
+                                <option value="10" selected>10% (With e-TIN)</option>
+                                <option value="15">15% (Without TIN)</option>
+                                <option value="custom">Custom %</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field hidden" id="fdrCustomTaxWrap">
+                        <label for="fdrCustomTax">Custom Tax Rate (%)</label>
+                        <input type="number" id="fdrCustomTax" min="0" max="100" step="0.5" value="10">
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-primary" id="fdrCopyBtn">Copy Summary</button>
+                        <button type="button" class="btn" id="fdrResetBtn">↺ Reset</button>
+                    </div>
+                </div>
+
+                <div class="card result-card">
+                    <div class="big-result">
+                        <span class="result-label">Net Maturity Receivable (মেয়াদ শেষে প্রাপ্ত)</span>
+                        <div class="result-main ok" id="fdrNetMaturity">—</div>
+                        <div class="result-sub" id="fdrEffYield">Effective Return: —</div>
+                    </div>
+
+                    <div class="bar-chart">
+                        <div class="bar-track" aria-label="Deposit vs Profit vs Tax breakdown">
+                            <div class="bar-seg principal" id="fdrBarPrincipal"></div>
+                            <div class="bar-seg profit" id="fdrBarNetProfit"></div>
+                            <div class="bar-seg tax" id="fdrBarTax"></div>
+                        </div>
+                        <div class="legend">
+                            <span><i style="background:var(--brand)"></i> Deposited</span>
+                            <span><i style="background:var(--ok)"></i> Net Profit</span>
+                            <span><i style="background:var(--danger)"></i> Tax</span>
+                        </div>
+                    </div>
+
+                    <div class="mini-stats">
+                        <div class="mini-stat"><span>Total Deposited</span><strong id="fdrDeposited">—</strong></div>
+                        <div class="mini-stat"><span>Gross Profit (মোট মুনাফা)</span><strong id="fdrGrossProfit">—</strong></div>
+                        <div class="mini-stat"><span>Tax Deducted (উৎস কর)</span><strong class="danger" id="fdrTaxAmt">—</strong></div>
+                        <div class="mini-stat"><span>Net Profit (নিট মুনাফা)</span><strong class="ok" id="fdrNetProfit">—</strong></div>
+                    </div>
+                    <p class="field-hint mt-8">Note: Excise duty is not deducted automatically. Actual bank maturity may vary slightly by day-count convention (360/365 days).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: BMI & IDEAL WEIGHT -->
+        <section id="tab-bmi" class="tab-panel" role="tabpanel">
+            <div class="split-grid">
+                <div class="card">
+                    <h2>BMI &amp; Ideal Weight Calculator</h2>
+                    <div class="segmented" role="group" aria-label="Unit system">
+                        <button type="button" class="seg-btn active" data-bmi-unit="metric">Metric (cm / kg)</button>
+                        <button type="button" class="seg-btn" data-bmi-unit="imperial">Imperial (ft / in / lb)</button>
+                    </div>
+
+                    <div id="bmiMetricInputs" class="mt-12">
+                        <div class="two-col">
+                            <div class="field">
+                                <label for="bmiCm">Height (cm)</label>
+                                <input type="number" id="bmiCm" min="50" max="280" step="0.5" value="170">
+                            </div>
+                            <div class="field">
+                                <label for="bmiKg">Weight (kg)</label>
+                                <input type="number" id="bmiKg" min="10" max="400" step="0.5" value="68">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="bmiImperialInputs" class="mt-12 hidden">
+                        <div class="three-col">
+                            <div class="field">
+                                <label for="bmiFt">Feet</label>
+                                <input type="number" id="bmiFt" min="2" max="8" step="1" value="5">
+                            </div>
+                            <div class="field">
+                                <label for="bmiIn">Inches</label>
+                                <input type="number" id="bmiIn" min="0" max="11.9" step="0.5" value="7">
+                            </div>
+                            <div class="field">
+                                <label for="bmiLb">Weight (lb)</label>
+                                <input type="number" id="bmiLb" min="20" max="880" step="0.5" value="150">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-primary" id="bmiCopyBtn">Copy Summary</button>
+                        <button type="button" class="btn" id="bmiResetBtn">↺ Reset</button>
+                    </div>
+                </div>
+
+                <div class="card result-card">
+                    <div class="big-result">
+                        <span class="result-label">Your Body Mass Index (BMI)</span>
+                        <div class="bmi-score-row">
+                            <div class="result-main" id="bmiScore">—</div>
+                            <span class="status-badge" id="bmiBadge">—</span>
+                        </div>
+                    </div>
+
+                    <div class="bmi-scale">
+                        <div class="bmi-bar">
+                            <span class="z-under"></span>
+                            <span class="z-norm"></span>
+                            <span class="z-over"></span>
+                            <span class="z-obese"></span>
+                            <div class="bmi-needle" id="bmiNeedle" style="left: 50%"></div>
+                        </div>
+                        <div class="bmi-ticks">
+                            <span>15</span>
+                            <span>18.5</span>
+                            <span>25</span>
+                            <span>30</span>
+                            <span>40+</span>
+                        </div>
+                    </div>
+
+                    <div class="mini-stats">
+                        <div class="mini-stat"><span>Healthy Weight Range (WHO)</span><strong class="ok" id="bmiHealthyRange">—</strong></div>
+                        <div class="mini-stat"><span>Ideal Midpoint (BMI 22)</span><strong id="bmiIdeal">—</strong></div>
+                        <div class="mini-stat"><span>Difference from Normal</span><strong id="bmiDelta">—</strong></div>
+                    </div>
+                    <p class="field-hint mt-8">BMI is a general screening tool (WHO standard). Athletes, pregnant individuals, and children should consult a healthcare professional.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS & FAQ -->
+        <section class="info-section">
+            <div class="card info-card">
+                <h2>How It Works</h2>
+                <div class="steps-grid">
+                    <div class="step">
+                        <span class="step-num">1</span>
+                        <h3>Choose a Calculator</h3>
+                        <p>Switch seamlessly between Age, Loan/EMI, FDR/DPS, and BMI tabs with zero page reloads.</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">2</span>
+                        <h3>Instant Real-Time Results</h3>
+                        <p>Every calculation updates live as you type, complete with visual SVG charts and schedules.</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">3</span>
+                        <h3>Copy or Export CSV</h3>
+                        <p>Copy clean formatted summaries or export your full loan amortization table to Excel/CSV.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card faq-card">
+                <h2>Frequently Asked Questions</h2>
+                <details>
+                    <summary>How is exact age calculated for Bangladesh govt. job applications?</summary>
+                    <p>The Age Calculator uses true calendar month lengths (28, 29, 30, or 31 days including leap years) to subtract Date of Birth from your chosen cutoff date — matching official BPSC / bank recruitment rules.</p>
+                </details>
+                <details>
+                    <summary>What formula is used for Loan / EMI?</summary>
+                    <p>Standard reducing-balance formula: <code>EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)</code>, where <code>P</code> is principal, <code>r</code> is monthly interest rate, and <code>n</code> is total months.</p>
+                </details>
+                <details>
+                    <summary>How does Bangladesh tax on FDR / DPS interest work?</summary>
+                    <p>Banks deduct advance income tax (AIT) at source on earned profit — commonly <strong>10%</strong> with a valid e-TIN/PSR or <strong>15%</strong> without one. Select your rate or enter a custom percentage.</p>
+                </details>
+                <details>
+                    <summary>Are BMI categories based on WHO cutoffs?</summary>
+                    <p>Yes: Underweight (&lt; 18.5), Normal (18.5–24.9), Overweight (25.0–29.9), and Obese (≥ 30.0).</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <footer class="site-footer">
+        <p>
+            Developed by <a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Royal Technologies</a>
+            &bull; <a href="https://www.royaltechbd.com/free-tools/" target="_blank" rel="noopener noreferrer">More Free Tools</a>
+            &bull; Open Source on <a href="https://github.com/Royal-Technologies/finance-age-calculator" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+    </footer>
+</body>
+</html>
